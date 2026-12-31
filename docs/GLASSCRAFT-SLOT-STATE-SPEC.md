@@ -15,8 +15,8 @@ The visual direction is **smooth Crystal Liquid Glass**, not intentionally pixel
 | Asset | Responsibility | Design direction |
 |---|---|---|
 | `sprites/container/slot.png` | Normal slot background | Very transparent glass, subtle smooth cyan/pearl edge, minimal interior tint |
-| `sprites/container/slot_highlight_back.png` | Back layer of vanilla highlighted slot | Soft cyan/lavender halo with gradual falloff and transparent center |
-| `sprites/container/slot_highlight_front.png` | Front layer of vanilla highlighted slot | Fine, clean pearl/cyan contour and restrained corner glints; transparent center |
+| `sprites/container/slot_highlight_back.png` | Back layer of vanilla highlighted slot | Very restrained cool halo and barely tinted glass field; keep the center visually quiet |
+| `sprites/container/slot_highlight_front.png` | Front layer of vanilla highlighted slot | Fine pearl-white contour with a subtle cool reflection; transparent center |
 
 The highlight layers are separate from the normal slot sprite. Keep all three intentionally coordinated rather than baking the highlighted treatment into `slot.png`.
 
@@ -32,8 +32,8 @@ The highlight layers are separate from the normal slot sprite. Keep all three in
 
 ### Highlighted slot
 
-- The back layer should provide the softest part of the effect: a smooth, restrained halo, not a solid panel.
-- The front layer should define the boundary with a thin, clean contour.
+- The back layer should provide the softest part of the effect: a smooth, restrained halo and barely tinted glass field, not a solid panel.
+- The front layer should define the boundary with a thin, clean pearl contour and only a restrained cool reflection.
 - Keep the center transparent.
 - The highlighted state must be clearly distinguishable from the normal slot without overpowering item icons.
 - Avoid sharp blocky glow shapes or excessive decorative sparkles.
@@ -53,7 +53,7 @@ The highlight layers are separate from the normal slot sprite. Keep all three in
 - Preserve vanilla slot geometry and interaction hit areas.
 - Smooth gradients must not introduce visible banding or seams after nine-slice scaling.
 
-## 5. Validation checklist
+## 5. Prototype status (2026-12-31)\n\n- Normal slot prototype v0.3: 18 × 18 RGBA; near-transparent cool fill, restrained pearl contour, and subtle cool reflection.\n- Highlight back prototype: 24 × 24 RGBA; low-opacity cool halo and a very lightly tinted center.\n- Highlight front prototype: 24 × 24 RGBA; thin pearl contour and restrained cool reflection.\n- Both highlight sprites retain nine-slice metadata with a 24 × 24 logical size and border 4.\n- These are texture prototypes only. Their combined rendering, nine-slice scaling, and triggering client states have not been verified in Minecraft 1.21.10.\n\n## 6. Validation checklist
 
 - [ ] Inspect normal slot at GUI scales 2, 3, and 4.
 - [ ] Review gradients and contours at native size for smoothness and unwanted pixel-stepping.
@@ -64,7 +64,7 @@ The highlight layers are separate from the normal slot sprite. Keep all three in
 - [ ] Record actual in-game screenshots before claiming visual validation.
 - [ ] Only add a distinct hover treatment if the client behavior or a supported mod path is confirmed.
 
-## 6. Acceptance criteria
+## 7. Acceptance criteria
 
 - Normal and highlighted states are visually related but immediately distinguishable.
 - The visual language feels smooth, translucent, and refined rather than deliberately pixel-art styled.
