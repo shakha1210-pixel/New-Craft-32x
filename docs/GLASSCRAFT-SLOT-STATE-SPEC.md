@@ -53,7 +53,15 @@ The highlight layers are separate from the normal slot sprite. Keep all three in
 - Preserve vanilla slot geometry and interaction hit areas.
 - Smooth gradients must not introduce visible banding or seams after nine-slice scaling.
 
-## 5. Prototype status (2026-12-31)\n\n- Normal slot prototype v0.3: 18 × 18 RGBA; near-transparent cool fill, restrained pearl contour, and subtle cool reflection.\n- Highlight back prototype: 24 × 24 RGBA; low-opacity cool halo and a very lightly tinted center.\n- Highlight front prototype: 24 × 24 RGBA; thin pearl contour and restrained cool reflection.\n- Both highlight sprites retain nine-slice metadata with a 24 × 24 logical size and border 4.\n- These are texture prototypes only. Their combined rendering, nine-slice scaling, and triggering client states have not been verified in Minecraft 1.21.10.\n\n## 6. Validation checklist
+## 5. Prototype status (2026-12-31)
+
+- Normal slot prototype v0.3: 18 × 18 RGBA; near-transparent cool fill, restrained pearl contour, and subtle cool reflection.
+- Highlight back prototype: 24 × 24 RGBA; low-opacity cool halo and a very lightly tinted center.
+- Highlight front prototype: 24 × 24 RGBA; thin pearl contour and restrained cool reflection.
+- Both highlight sprites retain nine-slice metadata with a 24 × 24 logical size and border 4.
+- These are texture prototypes only. Their combined rendering, nine-slice scaling, and triggering client states have not been verified in Minecraft 1.21.10.
+
+## 6. Validation checklist
 
 - [ ] Inspect normal slot at GUI scales 2, 3, and 4.
 - [ ] Review gradients and contours at native size for smoothness and unwanted pixel-stepping.
