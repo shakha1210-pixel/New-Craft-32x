@@ -163,7 +163,8 @@ Suggested branch sequence:
 |---|---|---|
 | 2026-12-31 | Roadmap approved; initial asset dimensions and metadata inspected; smooth Crystal Liquid Glass direction clarified and documented. | M1 in progress; remaining asset audit items open |
 | 2026-12-31 | Created the first 18×18 normal-slot glass prototype (v0.3) with a restrained pearl contour and near-transparent fill. | Initial M2 artwork started; highlight layers and in-game validation remain open |
+| 2026-12-31 | Aligned the inventory prototype specification with the approved low-chroma, high-transparency Crystal Liquid Glass direction. | Inventory design spec updated; panel texture implementation and in-game validation remain open |
 
 ## 8. Current next action
 
-Continue M1's remaining asset-integrity and alpha-channel checks, then refine the normal slot and the two highlight layers as one visual system.
+Finish M1's remaining asset-integrity and alpha-channel checks. Then review the three slot layers together at native size, and begin the inventory panel artwork only after its exact source texture has been inspected.
