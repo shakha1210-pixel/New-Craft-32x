@@ -11,6 +11,7 @@ The main branch contains the first GlassCraft foundation and prototype assets:
 
 - Inventory container texture: `assets/minecraft/textures/gui/container/inventory.png`
 - Slot sprite: `assets/minecraft/textures/gui/sprites/container/slot.png`
+- Selected-slot layers are mapped in the asset guide but are not yet present in the repository: `slot_highlight_back.png` and `slot_highlight_front.png` (plus their nine-slice metadata). This is a known implementation gap, not a completed feature.
 - Tooltip background and frame sprites, including their nine-slice metadata.
 
 These files are an implementation starting point, not a verified release. A successful GitHub merge confirms repository integration only; it does not confirm that Minecraft loads every override or that the visuals pass gameplay checks.
@@ -22,6 +23,7 @@ These files are an implementation starting point, not a verified release. A succ
 - [ ] Compare every overridden path with the exact 1.21.10 client JAR asset paths.
 - [ ] Check PNG dimensions, color mode, alpha channel, and file integrity.
 - [ ] Check each `.png.mcmeta` file against the matching vanilla sprite's nine-slice rules.
+- [ ] Add and verify the selected-slot back/front sprites and their nine-slice metadata, or explicitly defer selected-state restyling for this milestone.
 - [ ] Check that no unrelated vanilla GUI assets are unintentionally overridden.
 - [ ] Verify the pack appears in the resource-pack selection screen without a warning.
 
