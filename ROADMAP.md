@@ -65,7 +65,8 @@ Dates are planning targets. If a blocker or failed validation appears, update th
 
 ### M3 — Inventory UI
 - [ ] Review the inventory prototype and target vanilla GUI assets.
-- [x] Create the first ultra-clear panel texture prototype at the existing 176×166 dimensions.\n- [ ] Review panel transparency and edge highlights at native size and in-game.
+- [x] Create the first ultra-clear panel texture prototype at the existing 176×166 dimensions.
+- [ ] Review panel transparency and edge highlights at native size and in-game.
 - [ ] Keep item icons, counts, labels, and controls readable.
 - [ ] Check that panel artwork does not interfere with slot alignment.
 - [ ] Document the final texture dimensions and intended rendering behavior.
