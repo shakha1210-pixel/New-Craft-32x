@@ -41,7 +41,7 @@ Dates are planning targets. If a blocker or failed validation appears, update th
 - Tooltip background metadata: nine-slice 100×100, border 9.
 - Tooltip frame metadata: nine-slice 100×100, border 10, inner stretch enabled.
 - Both highlight metadata files: nine-slice 24×24, border 4.
-- Pixel-level alpha/color review is partial. The normal slot, highlight-front, tooltip background, and tooltip frame were decoded for inspection; highlight-back still needs an independent integrity/visual check.
+- Pixel-level alpha/color review is partial. The normal slot and highlight-front were visually inspected; highlight-back still needs an independent integrity/visual check.
 - No in-game behavior or scaling has been validated yet.
 
 **Acceptance criteria:** The current asset baseline is documented, and every planned texture change has a known target path and expected dimensions.
@@ -54,6 +54,12 @@ Dates are planning targets. If a blocker or failed validation appears, update th
 - [ ] Compare all three layers together at intended GUI scales, checking for banding, jagged edges, and seams.
 - [ ] Preserve the existing vanilla geometry and nine-slice requirements.
 - [ ] Record any behavior that still requires in-game confirmation.
+
+**Prototype v0.3 (2026-12-31):**
+- Added an initial 18×18 RGBA normal-slot texture at `assets/minecraft/textures/gui/sprites/container/slot.png`.
+- The prototype uses a near-transparent cool glass fill, a restrained pearl contour, and a very subtle cool edge reflection.
+- It is a visual starting point only. Layer composition, scaling, and in-game appearance have not been validated.
+- The 24×24 highlight layers remain unchanged pending their independent audit.
 
 **Acceptance criteria:** Slot layers form a consistent visual family, preserve readability, and do not introduce seams or geometry changes.
 
@@ -108,25 +114,25 @@ Dates are planning targets. If a blocker or failed validation appears, update th
 
 ## 4. Visual finish and transparency design targets
 
-The approved visual direction prioritizes smooth, premium glass over a deliberately pixel-art appearance. Raster texture constraints remain, but artwork should use gradual gradients, soft reflections, clean contours, and restrained glow. Avoid chunky pixel clusters, harsh stepped shading, and noisy highlights.
+The approved visual direction is Smooth Crystal Liquid Glass: very transparent, nearly neutral glass with fine pearl-white edges and restrained reflections. The reference images guide material and lighting only; Minecraft's vanilla square slot geometry must remain intact.
 
+Use color sparingly. Avoid strong purple/cyan gradients, saturated fills, thick neon outlines, heavy outer glow, chunky pixel clusters, harsh stepped shading, and noisy highlights. Preserve readability and the transparency of the game scene behind the UI.
 
+These are starting design tokens, not measured final values. Tune them through visual review and in-game validation.
 
-These are initial design targets, not measured final values. Tune them through visual review and in-game validation.
-
-| Element | Ultra | Balanced | Subtle |
-|---|---:|---:|---:|
-| Main panel alpha | 10–16% | 18–26% | 30–40% |
-| Tooltip alpha | 22–30% | 30–38% | 42–52% |
+| Element | Starting target |
+|---|---|
+| Glass fill | Near-transparent cool pearl, approximately 5–10% alpha |
+| Edge contour | Fine pearl-white, approximately 30–50% alpha |
+| Edge reflection | Restrained cool tint, approximately 20–35% alpha |
+| Outer glow | None or barely perceptible |
 
 Palette reference:
-- Glass base: `#DDF5FA`
-- Ice blue: `#A9DDF2`
-- Cyan highlight: `#B8FFF5`
-- Pearl: `#F3F7FF`
-- Lavender: `#DCCEFF`
-- Primary text: `#172B3A`
-- Muted text: `#526B7B`
+- Glass base: `#F2F8FA`
+- Pearl reflection: `#EAF3F7`
+- Ice tint: `#D9EEF4`
+- Contour: `#F8FDFF`
+- Muted shadow: `#718A9A`
 
 ## 5. Git workflow
 
@@ -156,7 +162,8 @@ Suggested branch sequence:
 | Date | Update | Result |
 |---|---|---|
 | 2026-12-31 | Roadmap approved; initial asset dimensions and metadata inspected; smooth Crystal Liquid Glass direction clarified and documented. | M1 in progress; remaining asset audit items open |
+| 2026-12-31 | Created the first 18×18 normal-slot glass prototype (v0.3) with a restrained pearl contour and near-transparent fill. | Initial M2 artwork started; highlight layers and in-game validation remain open |
 
 ## 8. Current next action
 
-**Start M1:** audit the current branch assets and verify dimensions, alpha channels, and metadata. Record findings before changing textures.
+Continue M1's remaining asset-integrity and alpha-channel checks, then refine the normal slot and the two highlight layers as one visual system.
