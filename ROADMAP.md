@@ -30,11 +30,19 @@ Dates are planning targets. If a blocker or failed validation appears, update th
 ## 3. Work breakdown
 
 ### M1 — Repository and asset audit
-- [ ] Review current main branch and active feature branch.
+- [x] Review current main branch and active feature branch.
 - [ ] Inventory all GUI texture files and metadata.
 - [ ] Verify image dimensions, color mode, and alpha channels.
 - [ ] Check nine-slice metadata against the target version.
 - [ ] Record known gaps and avoid assumptions about unverified in-game behavior.
+
+**Initial audit findings (2026-12-31):**
+- Confirmed dimensions: normal slot 18×18; highlight back/front 24×24; inventory 176×166; tooltip background/frame 100×100.
+- Tooltip background metadata: nine-slice 100×100, border 9.
+- Tooltip frame metadata: nine-slice 100×100, border 10, inner stretch enabled.
+- Both highlight metadata files: nine-slice 24×24, border 4.
+- Pixel-level alpha/color review is partial. The normal slot, highlight-front, tooltip background, and tooltip frame were decoded for inspection; highlight-back still needs an independent integrity/visual check.
+- No in-game behavior or scaling has been validated yet.
 
 **Acceptance criteria:** The current asset baseline is documented, and every planned texture change has a known target path and expected dimensions.
 
@@ -143,7 +151,7 @@ Suggested branch sequence:
 
 | Date | Update | Result |
 |---|---|---|
-| 2026-12-31 | Roadmap approved; slot-state specification already committed on the current feature branch. | Planning baseline established |
+| 2026-12-31 | Roadmap approved; slot-state specification committed; initial asset dimensions and metadata inspected. | M1 in progress; highlight-back pixel review remains open |
 
 ## 8. Current next action
 
