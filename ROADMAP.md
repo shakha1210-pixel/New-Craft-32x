@@ -168,4 +168,4 @@ Suggested branch sequence:
 
 ## 8. Current next action
 
-Finish M1's remaining asset-integrity and alpha-channel checks. Then review the three slot layers together at native size, and begin the inventory panel artwork only after its exact source texture has been inspected.
+Review the inventory panel prototype at native size, then complete the remaining M1 asset-integrity checks and compare all three slot layers together. In-game rendering and scaling checks remain pending.
