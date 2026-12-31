@@ -75,7 +75,8 @@ Dates are planning targets. If a blocker or failed validation appears, update th
 
 ### M4 — Tooltip UI
 - [ ] Review tooltip background and frame assets.
-- [ ] Tune background opacity and border treatment.
+- [x] Create the Ultra v0.1 translucent background and pearl/ice frame prototypes.
+- [ ] Tune background opacity and border treatment after in-game review.
 - [ ] Preserve nine-slice scaling behavior.
 - [ ] Check text contrast and readability.
 - [ ] Review tooltip appearance alongside the inventory panel.
@@ -166,7 +167,8 @@ Suggested branch sequence:
 | 2026-12-31 | Created the first 18×18 normal-slot glass prototype (v0.3) with a restrained pearl contour and near-transparent fill. | Initial M2 artwork started; highlight layers and in-game validation remain open |
 | 2026-12-31 | Aligned the inventory prototype specification with the approved low-chroma, high-transparency Crystal Liquid Glass direction. | Inventory design spec updated; panel texture implementation and in-game validation remain open |
 | 2026-12-31 | Replaced the inventory panel artwork with the first 176×166 RGBA ultra-clear glass prototype. The original bright cyan opaque-looking fill was reduced to a near-neutral translucent surface with a restrained pearl rim. | Inventory texture v0.1 committed; visual review at native size and in-game validation remain open |
+| 2026-12-31 | Created tooltip Ultra v0.1: 100×100 cool-pearl background at alpha 72/255 and a recolored pearl/ice frame with maximum alpha 130/255. Existing nine-slice metadata was preserved. | Tooltip texture prototypes committed; client-JAR path confirmation and in-game readability/scaling checks remain open |
 
 ## 8. Current next action
 
-Review the inventory panel prototype at native size, then complete the remaining M1 asset-integrity checks and compare all three slot layers together. In-game rendering and scaling checks remain pending.
+Validate tooltip Ultra v0.1 in Minecraft Java Edition 1.21.10, checking text readability over bright, dark, and busy backgrounds at GUI scales 2, 3, and 4. Do not create Balanced/Subtle variants until Ultra passes.
