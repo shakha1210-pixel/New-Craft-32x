@@ -65,7 +65,7 @@ Dates are planning targets. If a blocker or failed validation appears, update th
 
 ### M3 — Inventory UI
 - [ ] Review the inventory prototype and target vanilla GUI assets.
-- [ ] Refine panel transparency and edge highlights.
+- [x] Create the first ultra-clear panel texture prototype at the existing 176×166 dimensions.\n- [ ] Review panel transparency and edge highlights at native size and in-game.
 - [ ] Keep item icons, counts, labels, and controls readable.
 - [ ] Check that panel artwork does not interfere with slot alignment.
 - [ ] Document the final texture dimensions and intended rendering behavior.
@@ -164,6 +164,7 @@ Suggested branch sequence:
 | 2026-12-31 | Roadmap approved; initial asset dimensions and metadata inspected; smooth Crystal Liquid Glass direction clarified and documented. | M1 in progress; remaining asset audit items open |
 | 2026-12-31 | Created the first 18×18 normal-slot glass prototype (v0.3) with a restrained pearl contour and near-transparent fill. | Initial M2 artwork started; highlight layers and in-game validation remain open |
 | 2026-12-31 | Aligned the inventory prototype specification with the approved low-chroma, high-transparency Crystal Liquid Glass direction. | Inventory design spec updated; panel texture implementation and in-game validation remain open |
+| 2026-12-31 | Replaced the inventory panel artwork with the first 176×166 RGBA ultra-clear glass prototype. The original bright cyan opaque-looking fill was reduced to a near-neutral translucent surface with a restrained pearl rim. | Inventory texture v0.1 committed; visual review at native size and in-game validation remain open |
 
 ## 8. Current next action
 
