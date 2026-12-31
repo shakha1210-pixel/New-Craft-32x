@@ -48,10 +48,10 @@ Dates are planning targets. If a blocker or failed validation appears, update th
 
 ### M2 — Slot states
 - [ ] Inspect the normal slot texture.
-- [ ] Refine its glass center and subtle edge treatment.
+- [ ] Refine its glass center and subtle edge treatment using smooth gradients and clean contours (not chunky pixel-art styling).
 - [ ] Refine the highlighted-slot back layer.
 - [ ] Refine the highlighted-slot front contour.
-- [ ] Compare all three layers together at intended GUI scales.
+- [ ] Compare all three layers together at intended GUI scales, checking for banding, jagged edges, and seams.
 - [ ] Preserve the existing vanilla geometry and nine-slice requirements.
 - [ ] Record any behavior that still requires in-game confirmation.
 
@@ -106,7 +106,11 @@ Dates are planning targets. If a blocker or failed validation appears, update th
 
 **Acceptance criteria:** The release candidate is documented, version-targeted, and has no known unresolved release-blocking issues.
 
-## 4. Transparency design targets
+## 4. Visual finish and transparency design targets
+
+The approved visual direction prioritizes smooth, premium glass over a deliberately pixel-art appearance. Raster texture constraints remain, but artwork should use gradual gradients, soft reflections, clean contours, and restrained glow. Avoid chunky pixel clusters, harsh stepped shading, and noisy highlights.
+
+
 
 These are initial design targets, not measured final values. Tune them through visual review and in-game validation.
 
@@ -151,7 +155,7 @@ Suggested branch sequence:
 
 | Date | Update | Result |
 |---|---|---|
-| 2026-12-31 | Roadmap approved; slot-state specification committed; initial asset dimensions and metadata inspected. | M1 in progress; highlight-back pixel review remains open |
+| 2026-12-31 | Roadmap approved; initial asset dimensions and metadata inspected; smooth Crystal Liquid Glass direction clarified and documented. | M1 in progress; remaining asset audit items open |
 
 ## 8. Current next action
 
