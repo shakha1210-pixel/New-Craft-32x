@@ -1,0 +1,7 @@
+{
+  "pack": {
+    "pack_format": 15,
+    "description": "TrueSurface PBR 512x- LabPBR & POM Supported",
+    "supported_formats": [15, 99]
+  }
+}
