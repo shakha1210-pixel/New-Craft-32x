@@ -1,34 +1,36 @@
 # Glass Inventory Prototype
 
-> Status: Design specification; game-ready textures are not yet implemented.
+> Status: Design specification; inventory texture implementation and in-game behavior are not yet validated.
 > Target: Minecraft Java Edition 1.21.10 (resource pack format 69)
-> Visual direction: Crystal Liquid Glass
+> Visual direction: Smooth Crystal Liquid Glass
 
 ## Goal
 
-Restyle the vanilla inventory as an ultra-clear, pearlescent glass interface while preserving the familiar Minecraft layout, item positions, and interaction areas.
+Restyle the vanilla inventory as an ultra-clear, nearly neutral glass interface while preserving the familiar Minecraft layout, item positions, and interaction areas.
 
-## Visual treatment
+## Approved visual treatment
 
-- Main inventory surface: very low-opacity icy glass with a broad, clear center.
-- Panel perimeter: thin cool-white rim with restrained cyan and lavender edge reflections.
-- Inner edge: a subtle second line to suggest glass thickness.
-- Slot wells: nearly transparent, slightly darker than the panel only where needed for item separation.
-- Selected slot: crisp cyan-white rim and restrained glow; never a solid opaque fill.
-- Tooltip: a denser frosted-glass surface than the main panel to preserve text contrast.
+- Main inventory surface: extremely subtle cool-pearl tint; the game world should remain clearly visible through it.
+- Panel perimeter: a thin soft-white rim with a restrained ice-blue reflection.
+- Inner edge: a very subtle shade to suggest glass thickness without making the panel look heavy.
+- Slot wells: transparent and quiet, with only enough contrast to separate item positions.
+- Selected slot: a crisp pearl-white edge with a faint cool reflection; avoid a solid opaque fill or heavy neon glow.
+- Tooltip: slightly denser translucent glass than the main panel to preserve text contrast.
 - Text: dark blue-grey for light glass surfaces, with clear hierarchy between primary and secondary labels.
 
-## Draft palette
+## Approved starting palette
 
 | Token | Hex | Purpose |
 |---|---|---|
-| glass-base | #DDF5FA | Light glass tint |
-| ice-blue | #A9DDF2 | Main cool reflection |
-| cyan-highlight | #B8FFF5 | Edge glints |
-| pearl | #F3F7FF | Specular highlights |
-| lavender-shift | #DCCEFF | Subtle iridescence |
+| glass-base | #F2F8FA | Near-neutral glass tint |
+| cool-pearl | #EAF3F7 | Soft pearl reflection |
+| ice-tint | #D9EEF4 | Restrained cool edge reflection |
+| rim-highlight | #F8FDFF | Fine soft-white contour |
+| shadow-tint | #718A9A | Low-opacity edge depth |
 | text-primary | #172B3A | Main labels on light glass |
 | text-muted | #526B7B | Secondary labels |
+
+Use color sparingly. Strong violet/cyan gradients, saturated broad fills, thick neon outlines, and excessive bloom are outside the approved direction. These are color tokens, not alpha values; transparency must be authored and measured separately.
 
 ## Transparency profiles
 
@@ -49,9 +51,9 @@ A vanilla resource pack cannot add a live in-game opacity slider or rewrite its 
 ## Inventory composition
 
 1. Preserve vanilla layout, slot coordinates, and hit areas.
-2. Apply the glass surface to the inventory panel.
+2. Apply a very lightly tinted glass surface to the inventory panel.
 3. Keep slot wells more transparent than the panel.
-4. Use a clear edge highlight for hovered and selected slots.
+4. Use a fine edge highlight for the relevant highlighted-slot state; verify the actual state behavior in Minecraft 1.21.10 before calling it hover or selected.
 5. Give tooltips a denser translucent backing for legibility.
 6. Avoid large opaque gradients, heavy shadows, or decoration behind item icons.
 
@@ -62,7 +64,7 @@ A vanilla resource pack cannot add a live in-game opacity slider or rewrite its 
 - Verify the exact 1.21.10 asset identifiers and dimensions from the target version before exporting replacement textures.
 - Preserve vanilla texture geometry and scaling metadata.
 - Create Ultra first, then derive Balanced and Subtle from the same editable source artwork.
-- True real-time blur, physical refraction, and fluid motion require shader/mod support; a vanilla pack can only approximate these with static pixel-art transparency and highlights.
+- True real-time blur, physical refraction, and fluid motion require shader/mod support; a vanilla pack can only approximate these effects with static texture transparency and highlights.
 
 ## Acceptance checks
 
@@ -77,7 +79,7 @@ A vanilla resource pack cannot add a live in-game opacity slider or rewrite its 
 
 Deliverables:
 - Main inventory panel treatment.
-- Slot background and selected-state treatment.
+- Slot background and highlighted-state treatment.
 - Tooltip background treatment.
 - Ultra, Balanced, and Subtle variants, or a documented packaging limitation.
 
