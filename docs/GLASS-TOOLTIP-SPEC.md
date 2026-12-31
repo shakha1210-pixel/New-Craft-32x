@@ -1,7 +1,8 @@
 # Glass Tooltip — Ultra v0.1
 
 > Status: Ultra v0.1 texture prototype implemented; in-game behavior and readability are not yet validated.
-> Target: Minecraft Java Edition 1.21.10.
+> Minimum target: Minecraft Java Edition 1.21.10 and later, subject to per-version validation.
+> Current baseline resource pack format: 69.
 > Parent milestone: Glass Inventory v0.1.
 
 ## Design goal
@@ -34,9 +35,21 @@ These are design targets, not guaranteed perceived opacity. Validate against lig
 - Verify item name, enchantment lines, durability information, and long modded item names.
 - Reject any variant where the backing makes text hard to read.
 
+## Version compatibility
+
+The current texture implementation uses the baseline asset paths and metadata for resource pack format 69. Do not assume that a later Minecraft release uses identical paths or rendering behavior. For every later release claimed as supported:
+
+1. Compare the tooltip background/frame paths with that release's client JAR.
+2. Verify the matching nine-slice metadata schema and behavior.
+3. Confirm the background and frame render in-game.
+4. Recheck tooltip text contrast and GUI scales 2, 3, and 4.
+5. Record the exact version, format, commit, and screenshots in the GlassCraft validation plan.
+
+If a later release changes the relevant assets, use a version-specific overlay or compatibility branch as appropriate.
+
 ## Implementation gate
 
-Prototype v0.1 replaces the existing repository files at `assets/minecraft/textures/gui/sprites/tooltip/background.png` and `assets/minecraft/textures/gui/sprites/tooltip/frame.png`. Both remain 100×100 RGBA. Their existing `.png.mcmeta` files were preserved unchanged (background border 9; frame border 10 with `stretch_inner: true`). The exact paths and rendering behavior still require confirmation against the Minecraft 1.21.10 client JAR and in-game testing.
+Prototype v0.1 replaces the existing repository files at `assets/minecraft/textures/gui/sprites/tooltip/background.png` and `assets/minecraft/textures/gui/sprites/tooltip/frame.png`. Both remain 100×100 RGBA. Their existing `.png.mcmeta` files were preserved unchanged (background border 9; frame border 10 with `stretch_inner: true`). The exact paths and rendering behavior still require confirmation against the target client JAR and in-game testing.
 
 ## Acceptance checks
 
@@ -45,6 +58,7 @@ Prototype v0.1 replaces the existing repository files at `assets/minecraft/textu
 3. Item name and all metadata remain readable over bright and dark scenes.
 4. Edge reflections are subtle and do not compete with item icons.
 5. GUI scales 2, 3, and 4 are checked in-game.
+6. Each Minecraft version listed as supported passes its own asset-path and rendering checks.
 
 ## Prototype status (2026-12-31)
 
@@ -53,7 +67,8 @@ Prototype v0.1 replaces the existing repository files at `assets/minecraft/textu
 - [x] Preserve both nine-slice metadata files unchanged.
 - [ ] Confirm exact asset loading and tooltip behavior in Minecraft Java Edition 1.21.10.
 - [ ] Review text contrast over bright, dark, and busy backgrounds at GUI scales 2, 3, and 4.
+- [ ] Verify the same implementation on later Minecraft versions before declaring them compatible.
 
 ## Next step
 
-Validate Ultra v0.1 in Minecraft 1.21.10. Only after the Ultra texture passes readability checks should Balanced and Subtle variants be derived from the same source artwork.
+Validate Ultra v0.1 in Minecraft Java Edition 1.21.10. Then check the next intended Minecraft release for asset-path, metadata, and rendering changes. Only after the Ultra texture passes readability checks should Balanced and Subtle variants be derived from the same source artwork.
