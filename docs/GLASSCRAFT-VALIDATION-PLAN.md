@@ -7,7 +7,7 @@
 
 ## 1. Current baseline
 
-The main branch contains the first GlassCraft foundation and prototype assets. The validation branch adds selected-slot prototype layers; these are not yet merged into `main`:
+The main branch contains the first GlassCraft foundation and prototype assets. The validation branch adds selected-slot prototype layers; this pull request integrates them into `main`:
 
 - Inventory container texture: `assets/minecraft/textures/gui/container/inventory.png`
 - Slot sprite: `assets/minecraft/textures/gui/sprites/container/slot.png`
